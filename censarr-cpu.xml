@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<!--
+  Community Applications template for Cens-arr, CPU-only version.
+  The NVIDIA GPU version is censarr.xml.
+  Source: https://github.com/geoguy89/censarr
+-->
+<Container version="2">
+  <Name>Cens-Arr-CPU</Name>
+  <Repository>ghcr.io/geoguy89/censarr:latest-cpu</Repository>
+  <Registry>https://github.com/geoguy89/censarr/pkgs/container/censarr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://github.com/geoguy89/censarr/issues</Support>
+  <Project>https://github.com/geoguy89/censarr</Project>
+
+  <Overview>
+    Cens-arr is an *arr-inspired, vibe-coded application that mutes profanity in your media.
+    It adds a second audio track, "Censored - English" by default, with the swearing silenced, and a matching subtitle track with the swears masked. The original is untouched and stays the default — in Plex or Jellyfin you pick the censored one from the audio and subtitle menus. One file, extra tracks, not two copies.
+
+    Built for a household with a small child in the room, so when anything is uncertain the word gets muted.
+
+    This is the CPU-only version, for servers with no NVIDIA card: a much smaller download, and slower to censor (queue it overnight). With an NVIDIA GPU, install Cens-Arr instead. Settings and history are in the appdata folder, so moving between the two later loses nothing.
+  </Overview>
+
+  <Screenshot>https://github.com/geoguy89/censarr/blob/main/docs/images/home.jpg?raw=true</Screenshot>
+  <Screenshot>https://github.com/geoguy89/censarr/blob/main/docs/images/details.jpg?raw=true</Screenshot>
+
+  <Category>MediaApp:Video Tools:Utilities</Category>
+
+  <WebUI>http://[IP]:[PORT:8477]/</WebUI>
+
+  <TemplateURL>https://raw.githubusercontent.com/geoguy89/unraid-templates/main/censarr-cpu.xml</TemplateURL>
+
+  <Icon>https://raw.githubusercontent.com/geoguy89/censarr/main/web/icon.png</Icon>
+
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+
+  <DonateText/>
+  <DonateLink/>
+
+  <Date>2026-12-10</Date>
+
+  <Changes>
+### 2026-12-10
+- First release of this CPU-only template. The GPU template, Cens-Arr, now sets --runtime=nvidia itself.
+### 2026-11-16
+- Censored subtitles: a subtitle track named like the censored audio, with each muted swear masked. On by default for MKV and MP4; Settings, Files turns it off.
+- Long films are heard in pieces, so memory use no longer grows with length.
+- Censor a whole library at once from Movies or Shows.
+### 2026-11-13
+- Radarr: mark a film to be censored when it downloads, see films not downloaded yet, and Radarr's releases on Upcoming.
+- New films can censor themselves, as new episodes already could.
+- Correct one word at one moment and censor again.
+- A CPU-only image, ghcr.io/geoguy89/censarr:latest-cpu.
+### 2026-09-28
+- Renamed from Cleanarr to Cens-arr. Settings, history and tracks already censored carry over.
+### 1.0.0
+- First public release.
+  </Changes>
+
+  <Requires>
+    Plex or Jellyfin, optionally Sonarr and Radarr, with the media mounted at the paths they report. Ollama is optional.
+  </Requires>
+
+  <Config Name="WebUI" Target="8477" Default="8477" Mode="tcp"
+          Description="The Cens-arr web interface." Type="Port"
+          Display="always" Required="true" Mask="false">8477</Config>
+
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/censarr" Mode="rw"
+          Description="Settings, the job database and the cached transcripts."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/censarr</Config>
+
+  <Config Name="Media" Target="/data" Default="/mnt/user/data" Mode="rw"
+          Description="The CONTAINER PATH must be what your library reports. Sonarr, Radarr and Plex in containers usually report /data/media/..., so /data is right for them. Cens-arr opens those paths unchanged - there is no path rewriting."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/data</Config>
+
+  <Config Name="TZ" Target="TZ" Default="America/New_York" Mode=""
+          Description="Timezone." Type="Variable"
+          Display="always" Required="false" Mask="false">America/New_York</Config>
+
+
+</Container>
